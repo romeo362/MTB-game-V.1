@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wghted@0,600;0,700;0,800;1,700&family=DM+Mono:wghted@500&display=swap');
+
+:root { color:#f5f1e8; background:#8ba5a8; font-family:"Barlow Condensed",Impact,sans-serif; font-synthesis:none; }
+* { box-sizing:border-box; }
+html,body,#app { width:100%; height:100%; margin:0; overflow:hidden; }
+canvas { width:100%; height:100%; display:block; }
+.hidden { opacity:0!important; visibility:hidden!important; pointer-events:none; }
+
+#start-screen,#finish {
+  position:absolute; left:7vw; top:50%; transform:translateY(-50%);
+  width:min(440px,86vw); transition:opacity .35s,transform .35s,visibility .35s;
+  text-shadow:0 2px 18px rgba(0,0,0,.3);
+}
+.eyebrow { font:700 12px "DM Mono",monospace; letter-spacing:.24em; color:#dcf39b; margin-bottom:12px; }
+h1,h2 { margin:0; font-size:clamp(72px,10vw,124px); line-height:.82; letter-spacing:-.055em; font-style:italic; font-weight:800; }
+h2 { font-size:clamp(70px,9vw,110px); }
+#start-screen p { max-width:390px; font-size:21px; line-height:1.25; margin:26px 0 30px; text-transform:uppercase; letter-spacing:.02em; }
+button { border:0; background:#dff38b; color:#152022; height:54px; min-width:190px; padding:0 18px; font:800 16px "Barlow Condensed",sans-serif; letter-spacing:.08em; cursor:pointer; box-shadow:0 12px 40px rgba(23,35,25,.18); }
+button span { float:right; font-size:22px; }
+button:hover { background:#efffb3; transform:translateY(-2px); }
+.controls { display:flex; flex-wrap:wrap; gap:12px 18px; margin-top:22px; font:600 10px "DM Mono",monospace; letter-spacing:.04em; text-transform:uppercase; }
+kbd { display:inline-grid; place-items:center; min-width:24px;height:24px;padding:0 5px;margin-right:4px;border:1px solid rgba(255,255,255,.5);border-radius:3px;background:rgba(12,26,29,.35);color:white; }
+
+#hud { position:absolute; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:flex-start; padding:30px 38px; transition:opacity .3s; pointer-events:none; text-shadow:0 2px 12px rgba(0,0,0,.25); }
+.brand { font-size:24px;font-weight:800;font-style:italic;letter-spacing:-.03em; }
+.brand b { display:inline-grid;place-items:center;width:27px;height:27px;border:2px solid #dff38b;font:700 11px "DM Mono";vertical-align:3px;margin-left:8px; }
+.hud-right { display:flex;gap:28px;text-align:right; }
+.metric span { display:block;font:700 9px "DM Mono";letter-spacing:.18em;color:#dff38b;margin-bottom:3px; }
+.metric strong { font:700 20px "DM Mono"; }
+.metric.speed strong { font-size:15px; }
+.metric.speed em { font:italic 800 38px "Barlow Condensed";font-style:normal; }
+#progress { position:absolute;left:38px;right:38px;bottom:34px;height:3px;background:rgba(255,255,255,.25);transition:opacity .3s; }
+#progress-fill { width:0%;height:100%;background:#dff38b;box-shadow:0 0 12px rgba(223,243,139,.7); }
+#finish { left:50%;text-align:center;transform:translate(-50%,-50%); }
+#finish button { margin-top:28px; }
+#pause { position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,20,22,.25);backdrop-filter:blur(4px);font-size:40px;letter-spacing:.2em; }
